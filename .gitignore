@@ -1,0 +1,19 @@
+# Зависимости
+node_modules/
+
+# Сгенерированный Prisma Client (создаётся командой `npm run generate`)
+src/generated/
+
+# Секреты и локальные настройки
+.env
+.env.local
+.env.production
+
+# Загруженные изображения пользователей
+uploads/
+
+# Служебные файлы
+coverage/
+*.log
+npm-debug.log*
+.DS_Store
