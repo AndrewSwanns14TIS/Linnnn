@@ -1,9 +1,14 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+
+// .env перебивает системные переменные windows; в тестах — нет
+dotenv.config({ override: process.env.NODE_ENV !== "test" });
 
 /**
  * Централизованный доступ к переменным окружения.
  * Секреты (JWT_SECRET, DATABASE_URL) читаются только из окружения и никогда не хранятся в коде.
  */
+
+// переменная обязательна; без неё — понятная ошибка
 function required(name) {
   const value = process.env[name];
   if (!value) {
@@ -15,9 +20,34 @@ function required(name) {
   return value;
 }
 
+// число больше нуля с запасным значением
 function num(name, fallback) {
   const parsed = Number(process.env[name]);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+// строка подключения к postgres; плейсхолдер HOST из шаблона — понятная ошибка
+function databaseUrl() {
+  const url = required("DATABASE_URL");
+  if (!/^postgres(ql)?:\/\//.test(url)) {
+    throw new Error(
+      `DATABASE_URL должен начинаться с postgresql://. Пример: ` +
+        `postgresql://postgres:ПАРОЛЬ@127.0.0.1:5432/shop_dev. Сейчас: «${url}».`
+    );
+  }
+  let hostname = "";
+  try {
+    hostname = new URL(url).hostname;
+  } catch {
+    // невалидный url разберёт сам pg с его ошибкой подключения
+  }
+  if (hostname.toLowerCase() === "host") {
+    throw new Error(
+      `В DATABASE_URL остался плейсхолдер «HOST» из шаблона. Замените его на адрес сервера БД, ` +
+        `например 127.0.0.1: postgresql://postgres:ПАРОЛЬ@127.0.0.1:5432/shop_dev`
+    );
+  }
+  return url;
 }
 
 export const env = {
@@ -28,7 +58,7 @@ export const env = {
   PORT: num("PORT", 3000),
 
   get DATABASE_URL() {
-    return required("DATABASE_URL");
+    return databaseUrl();
   },
 
   get JWT_SECRET() {

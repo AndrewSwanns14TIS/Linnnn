@@ -1,5 +1,8 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import { existsSync } from "node:fs";
+
+// .env перебивает системные переменные windows
+dotenv.config({ override: true });
 
 // Prisma Client не хранится в git — он создается командой `npm run generate`.
 // Генератор 7.10 создает client.ts; проверяем и client.js на случай будущих версий.

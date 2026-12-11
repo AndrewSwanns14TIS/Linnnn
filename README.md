@@ -80,6 +80,7 @@ npm run dev                   # http://localhost:3000
 | `PrismaConfigEnvError: Cannot resolve environment variable: DATABASE_URL` при `prisma generate` | В первой сборке архива конфиг требовал `.env` для всех команд; в текущей версии `prisma generate` работает без `.env`. Обновите архив, для `migrate`/`seed` создайте `.env` |
 | `cp` не распознан как команда (Windows, cmd) | Используйте `copy .env.example .env` или PowerShell `Copy-Item .env.example .env` |
 | Ошибка подключения к базе (ECONNREFUSED / password authentication failed) | Проверьте, что PostgreSQL запущен и `DATABASE_URL` в `.env` указывает на правильный порт/пользователя/базу |
+| Ошибка `ENOTFOUND HOST` / «Ошибка HOST:5432» | В `DATABASE_URL` остался плейсхолдер `HOST` из старого шаблона — укажите адрес сервера: `127.0.0.1` (пример: `postgresql://postgres:ПАРОЛЬ@127.0.0.1:5432/shop_dev`). Если в Windows в «Переменных среды» есть своя `DATABASE_URL` — удалите её: `.env` теперь перекрывает системные значения |
 | `EADDRINUSE :::3000` | Порт занят другим процессом — измените `PORT` в `.env` |
 | При `seed`: «Переменная окружения DATABASE_URL не задана» | Создайте `.env` из `.env.example` и заполните его, затем повторите `npm run seed` |
 

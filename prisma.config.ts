@@ -1,14 +1,12 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import { defineConfig } from "prisma/config";
 
-// Конфигурация Prisma CLI для Prisma ORM 7.
-// Начиная с v7 переменные окружения не загружаются автоматически — поэтому в начале импортируется dotenv.
-//
-// ВАЖНО (официальная документация prisma-config-reference, раздел «Handling optional
-// environment variables»): строгий env("DATABASE_URL") бросает ошибку при загрузке конфига,
-// и тогда падают ВСЕ команды CLI, включая `prisma generate`, которому база вообще не нужна.
-// Поэтому читаем переменную напрямую с запасным значением: `prisma generate` работает без .env,
-// а `prisma migrate deploy` и `prisma db seed` требуют созданный .env (Windows: copy .env.example .env).
+// .env перебивает системные переменные windows (v7 не грузит их сама)
+dotenv.config({ override: true });
+
+// конфиг prisma cli для orm 7:
+// process.env вместо строгого env() — тогда `prisma generate` работает без .env,
+// а migrate/seed требуют созданный .env (windows: copy .env.example .env).
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
