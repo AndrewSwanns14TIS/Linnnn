@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { authenticate, requireAdmin } from "../middleware/auth.js";
+import * as categoriesController from "../controllers/categories.controller.js";
+
+const router = Router();
+
+// Список категорий нужен для фильтров каталога — доступен всем
+router.get("/", categoriesController.list);
+
+// Управление категориями — только администратор
+router.post("/", authenticate, requireAdmin, categoriesController.create);
+router.put("/:id", authenticate, requireAdmin, categoriesController.update);
+router.delete("/:id", authenticate, requireAdmin, categoriesController.remove);
+
+export default router;
