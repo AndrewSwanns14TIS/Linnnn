@@ -1,0 +1,138 @@
+### REST-коллекция Internet Shop API (формат REST Client для VS Code / .http-файл)
+### Замените @baseUrl на адрес своего развертывания (Render или VPS).
+
+@baseUrl = http://localhost:3000
+@adminEmail = admin@shop.kz
+@adminPassword = admin123
+@customerEmail = demo@shop.kz
+@customerPassword = demo1234
+
+### Состояние сервиса и базы
+GET {{baseUrl}}/api/health
+
+### Каталог: список товаров (публичный)
+GET {{baseUrl}}/api/products?page=1&limit=12
+
+### Каталог: поиск + фильтры по цене и категории + сортировка
+GET {{baseUrl}}/api/products?search=ноутбук&minPrice=100000&maxPrice=400000&sort=price_asc
+
+### Карточка товара
+GET {{baseUrl}}/api/products/1
+
+### Категории (публичный)
+GET {{baseUrl}}/api/categories
+
+### Регистрация покупателя
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{"name": "Айдана", "email": "aidana@example.kz", "password": "secret123"}
+
+### Вход администратора (записать token из ответа в @adminToken)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email": "{{adminEmail}}", "password": "{{adminPassword}}"}
+
+### Вход покупателя
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email": "{{customerEmail}}", "password": "{{customerPassword}}"}
+
+### Текущий профиль (требуется токен)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{adminToken}}
+
+### Создание товара (только админ)
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"name": "Клавиатура K87", "description": "Хот-свап, RGB", "price": 23990, "stock": 25, "categoryId": 6}
+
+### Обновление товара (только админ)
+PUT {{baseUrl}}/api/products/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"price": 99990, "stock": 30}
+
+### Загрузка изображения товара (только админ, multipart)
+POST {{baseUrl}}/api/products/1/image
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="image"; filename="product.png"
+Content-Type: image/png
+
+< ./product.png
+------Boundary--
+
+### Скрыть/удалить изображение товара (только админ)
+DELETE {{baseUrl}}/api/products/1/image
+Authorization: Bearer {{adminToken}}
+
+### Удаление товара (только админ)
+DELETE {{baseUrl}}/api/products/25
+Authorization: Bearer {{adminToken}}
+
+### Добавить товар в корзину (покупатель)
+POST {{baseUrl}}/api/cart/items
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{"productId": 1, "quantity": 2}
+
+### Корзина текущего пользователя
+GET {{baseUrl}}/api/cart
+Authorization: Bearer {{customerToken}}
+
+### Изменить количество позиции корзины
+PUT {{baseUrl}}/api/cart/items/1
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{"quantity": 3}
+
+### Удалить позицию из корзины
+DELETE {{baseUrl}}/api/cart/items/1
+Authorization: Bearer {{customerToken}}
+
+### Очистить корзину
+DELETE {{baseUrl}}/api/cart
+Authorization: Bearer {{customerToken}}
+
+### Оформить заказ из корзины
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{"address": "г. Алматы, ул. Абая 10, кв. 5", "phone": "+7 777 123 45 67"}
+
+### Мои заказы
+GET {{baseUrl}}/api/orders/mine
+Authorization: Bearer {{customerToken}}
+
+### Заказ по id (владелец или админ)
+GET {{baseUrl}}/api/orders/1
+Authorization: Bearer {{customerToken}}
+
+### Все заказы магазина (только админ)
+GET {{baseUrl}}/api/orders/all
+Authorization: Bearer {{adminToken}}
+
+### Смена статуса заказа (только админ)
+PATCH {{baseUrl}}/api/orders/1/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"status": "PAID"}
+
+### Создание категории (только админ)
+POST {{baseUrl}}/api/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"name": "Робототехника"}
