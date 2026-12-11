@@ -1,7 +1,27 @@
 import "dotenv/config";
-import { PrismaClient } from "../src/generated/prisma/client.js";
-import { PrismaPg } from "@prisma/adapter-pg";
-import bcrypt from "bcryptjs";
+import { existsSync } from "node:fs";
+
+// Prisma Client не хранится в git — он создается командой `npm run generate`.
+// Генератор 7.10 создает client.ts; проверяем и client.js на случай будущих версий.
+const clientDir = new URL("../src/generated/prisma/", import.meta.url);
+if (!existsSync(new URL("client.ts", clientDir)) && !existsSync(new URL("client.js", clientDir))) {
+  console.error("Prisma Client не сгенерирован. Сначала выполните: npm run generate");
+  process.exit(1);
+}
+
+// Заливка данных требует подключение к базе: проверяем переменную заранее
+// и показываем понятную инструкцию вместо ошибки подключения.
+if (!process.env.DATABASE_URL) {
+  console.error(
+    "Переменная окружения DATABASE_URL не задана. Скопируйте .env.example в .env " +
+      "(Windows: copy .env.example .env), заполните её и повторите команду."
+  );
+  process.exit(1);
+}
+
+const { PrismaClient } = await import("../src/generated/prisma/client.js");
+const { PrismaPg } = await import("@prisma/adapter-pg");
+const { default: bcrypt } = await import("bcryptjs");
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),

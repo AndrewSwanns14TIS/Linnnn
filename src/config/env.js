@@ -8,7 +8,8 @@ function required(name) {
   const value = process.env[name];
   if (!value) {
     throw new Error(
-      `Переменная окружения ${name} не задана. Скопируйте .env.example в .env и заполните её.`
+      `Переменная окружения ${name} не задана. Скопируйте .env.example в .env ` +
+        `(Windows: copy .env.example .env), заполните её и перезапустите приложение.`
     );
   }
   return value;

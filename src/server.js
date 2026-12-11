@@ -1,6 +1,19 @@
-import { createApp } from "./app.js";
+import { existsSync } from "node:fs";
 import { env } from "./config/env.js";
-import { prisma } from "./lib/prisma.js";
+
+// Prisma Client не хранится в git — он создается командой `npm run generate`.
+// Проверяем его наличие до импорта приложения, чтобы вместо непонятной
+// ошибки модуля показать инструкцию. Генератор 7.10 создает client.ts,
+// но проверяем и client.js на случай будущих версий.
+const clientDir = new URL("./generated/prisma/", import.meta.url);
+if (!existsSync(new URL("client.ts", clientDir)) && !existsSync(new URL("client.js", clientDir))) {
+  console.error("Prisma Client не сгенерирован. Сначала выполните: npm run generate");
+  process.exit(1);
+}
+
+// Динамические импорты: выполняются ТОЛЬКО после проверки выше
+const { createApp } = await import("./app.js");
+const { prisma } = await import("./lib/prisma.js");
 
 const app = createApp();
 

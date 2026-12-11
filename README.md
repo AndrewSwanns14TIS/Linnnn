@@ -57,15 +57,31 @@ internet-shop-api/
 ```bash
 git clone <ваш-репозиторий> && cd internet-shop-api
 npm ci
-cp .env.example .env          # заполните DATABASE_URL и JWT_SECRET
-npm run generate              # сгенерировать Prisma Client (Prisma ORM 7)
-npx prisma migrate deploy     # создать таблицы
-npm run seed                  # демо-данные: 6 категорий, 14 товаров, 2 пользователя
+copy .env.example .env        # Windows (cmd); в PowerShell: Copy-Item .env.example .env
+                              # в Linux/macOS: cp .env.example .env
+                              # затем заполните DATABASE_URL и JWT_SECRET
+npm run setup                 # generate + migrate deploy + seed (6 категорий, 14 товаров, 2 пользователя)
 npm run dev                   # http://localhost:3000
 ```
 
+По шагам вместо `npm run setup`: `npm run generate` → `npx prisma migrate deploy` → `npm run seed`.
+
+- `npm run generate` работает и без `.env` (база не нужна).
+- `migrate deploy` и `seed` требуют созданный `.env` с заполненным `DATABASE_URL`.
+
 Требования: Node.js ≥ 20.19, PostgreSQL ≥ 14. Prisma ORM 7 работает в ESM-режиме и
 генерирует TypeScript-клиент, поэтому проект запускается через `tsx` (скрипты `dev`/`start`).
+
+### Частые проблемы при запуске
+
+| Симптом | Причина и решение |
+| --- | --- |
+| `Cannot find module 'src/generated/prisma/client.js'` при запуске сервера | Prisma Client не сгенерирован — выполните `npm run generate` (папка `src/generated` не хранится в git) |
+| `PrismaConfigEnvError: Cannot resolve environment variable: DATABASE_URL` при `prisma generate` | В первой сборке архива конфиг требовал `.env` для всех команд; в текущей версии `prisma generate` работает без `.env`. Обновите архив, для `migrate`/`seed` создайте `.env` |
+| `cp` не распознан как команда (Windows, cmd) | Используйте `copy .env.example .env` или PowerShell `Copy-Item .env.example .env` |
+| Ошибка подключения к базе (ECONNREFUSED / password authentication failed) | Проверьте, что PostgreSQL запущен и `DATABASE_URL` в `.env` указывает на правильный порт/пользователя/базу |
+| `EADDRINUSE :::3000` | Порт занят другим процессом — измените `PORT` в `.env` |
+| При `seed`: «Переменная окружения DATABASE_URL не задана» | Создайте `.env` из `.env.example` и заполните его, затем повторите `npm run seed` |
 
 Тестовые учетные записи (после seed):
 
