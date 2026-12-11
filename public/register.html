@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — ТехноМагазин</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">🛒 ТехноМагазин</a>
+      <nav class="nav">
+        <a href="index.html" data-page="index.html">Каталог</a>
+        <a href="cart.html" data-page="cart.html">Корзина<span class="badge" id="nav-cart-count"></span></a>
+        <a href="orders.html" data-page="orders.html">Мои заказы</a>
+        <a href="admin.html" data-page="admin.html" id="nav-admin-link" class="hidden">Админ</a>
+        <span id="auth-area"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Регистрация</h1>
+    <div class="card">
+      <form class="form" id="register-form">
+        <label>Имя
+          <input type="text" id="name" required maxlength="100" autocomplete="name">
+        </label>
+        <label>Email
+          <input type="email" id="email" required autocomplete="email">
+        </label>
+        <label>Пароль (минимум 6 символов)
+          <input type="password" id="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <label>Повторите пароль
+          <input type="password" id="password2" required minlength="6" autocomplete="new-password">
+        </label>
+        <button class="btn" type="submit">Создать аккаунт</button>
+        <p class="message error hidden" id="error-box" role="alert"></p>
+        <p>Уже есть аккаунт? <a href="login.html">Войдите</a></p>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

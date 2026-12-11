@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — ТехноМагазин</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">🛒 ТехноМагазин</a>
+      <nav class="nav">
+        <a href="index.html" data-page="index.html">Каталог</a>
+        <a href="cart.html" data-page="cart.html">Корзина<span class="badge" id="nav-cart-count"></span></a>
+        <a href="orders.html" data-page="orders.html">Мои заказы</a>
+        <a href="admin.html" data-page="admin.html" id="nav-admin-link" class="hidden">Админ</a>
+        <span id="auth-area"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Корзина</h1>
+    <div class="message error hidden" id="error-box" role="alert"></div>
+    <div class="message success hidden" id="success-box"></div>
+
+    <section class="card">
+      <h2>Товары в корзине</h2>
+      <div class="table-wrap">
+        <table id="cart-table">
+          <thead>
+            <tr>
+              <th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+      </div>
+      <p id="cart-total" style="font-weight:700"></p>
+      <button class="btn secondary small" id="clear-btn" type="button">Очистить корзину</button>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2>Оформление заказа</h2>
+      <form class="form" id="checkout-form">
+        <label>Адрес доставки
+          <input type="text" id="address" required maxlength="300" placeholder="г. Алматы, ул. Абая 10, кв. 5">
+        </label>
+        <label>Телефон
+          <input type="tel" id="phone" required maxlength="20" placeholder="+7 777 123 45 67">
+        </label>
+        <button class="btn" type="submit">Оформить заказ</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/cart.js"></script>
+</body>
+</html>

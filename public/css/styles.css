@@ -1,0 +1,230 @@
+/* Общие стили клиентского приложения интернет-магазина (mobile-first) */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px);
+  width: 100%;
+}
+
+/* Шапка и навигация */
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+  align-items: center;
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.nav a:hover { background: var(--bg); }
+.nav a.active { background: var(--primary); color: #fff; }
+.nav .badge {
+  background: var(--danger);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  margin-left: 4px;
+  vertical-align: top;
+}
+.nav .user-name { color: var(--muted); font-size: 0.9rem; padding: 7px 4px; }
+
+/* Карточки, формы, кнопки */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(14px, 3vw, 22px);
+}
+
+h1 { font-size: clamp(1.4rem, 4vw, 1.9rem); margin: 0 0 14px; }
+h2 { font-size: 1.15rem; margin: 18px 0 10px; }
+
+.form { display: grid; gap: 12px; max-width: 420px; }
+.form label { display: grid; gap: 4px; font-size: 0.92rem; color: var(--muted); }
+.form input, .form select, .form textarea {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.form textarea { resize: vertical; min-height: 70px; }
+
+.btn {
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.btn.secondary:hover { background: #e9ebee; }
+.btn.danger { background: var(--danger); }
+.btn.small { padding: 6px 10px; font-size: 0.85rem; }
+
+.message { border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; }
+.message.error { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+.message.success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+.hidden { display: none !important; }
+
+/* Фильтры каталога */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.filters .form-group { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.filters input, .filters select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+.filters-actions { display: flex; gap: 8px; align-items: end; }
+
+/* Сетка товаров */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.15s ease;
+}
+.product-card:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
+.product-card a.image-link { display: block; }
+.product-card img, .image-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #e8eaf0;
+}
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.product-card .info { padding: 12px; display: grid; gap: 6px; flex: 1; }
+.product-card .category { color: var(--muted); font-size: 0.8rem; }
+.product-card .name { font-weight: 600; text-decoration: none; color: var(--text); }
+.product-card .name:hover { color: var(--primary); }
+.product-card .price { font-weight: 700; color: var(--primary); }
+.product-card .stock { font-size: 0.8rem; color: var(--muted); }
+.product-card .actions { padding: 0 12px 12px; }
+
+/* Карточка товара (детальная) */
+.product-detail { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 720px) {
+  .product-detail { grid-template-columns: 1fr 1.2fr; }
+}
+.product-detail img, .product-detail .image-placeholder { border-radius: var(--radius); }
+
+/* Корзина и заказы */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+td input[type="number"] { width: 70px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; }
+
+.order-card { margin-bottom: 14px; }
+.order-header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 8px; }
+.order-total { font-weight: 700; margin-left: auto; }
+
+.status { border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 600; }
+.status-NEW { background: #dbeafe; color: #1d4ed8; }
+.status-PAID { background: #fef9c3; color: #a16207; }
+.status-SHIPPED { background: #e0e7ff; color: #4338ca; }
+.status-DELIVERED { background: #dcfce7; color: #15803d; }
+.status-CANCELLED { background: #fee2e2; color: #b91c1c; }
+
+/* Пагинация */
+.pagination { display: flex; gap: 6px; margin-top: 18px; flex-wrap: wrap; }
+.pagination button { min-width: 38px; }
+
+/* Административная страница */
+.admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.dialog-form { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px; }
+
+.empty-state { text-align: center; color: var(--muted); padding: 36px 12px; }
+
+footer.site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; }

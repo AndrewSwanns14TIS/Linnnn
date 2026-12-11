@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои заказы — ТехноМагазин</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">🛒 ТехноМагазин</a>
+      <nav class="nav">
+        <a href="index.html" data-page="index.html">Каталог</a>
+        <a href="cart.html" data-page="cart.html">Корзина<span class="badge" id="nav-cart-count"></span></a>
+        <a href="orders.html" data-page="orders.html">Мои заказы</a>
+        <a href="admin.html" data-page="admin.html" id="nav-admin-link" class="hidden">Админ</a>
+        <span id="auth-area"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Мои заказы</h1>
+    <div class="message error hidden" id="error-box" role="alert"></div>
+    <div id="orders-box"></div>
+    <div class="empty-state hidden" id="empty-box">Заказов пока нет — <a href="index.html">перейдите в каталог</a></div>
+  </main>
+
+  <script type="module" src="js/orders.js"></script>
+</body>
+</html>

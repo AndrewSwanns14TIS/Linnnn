@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — ТехноМагазин</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">🛒 ТехноМагазин</a>
+      <nav class="nav">
+        <a href="index.html" data-page="index.html">Каталог</a>
+        <a href="cart.html" data-page="cart.html">Корзина<span class="badge" id="nav-cart-count"></span></a>
+        <a href="orders.html" data-page="orders.html">Мои заказы</a>
+        <a href="admin.html" data-page="admin.html" id="nav-admin-link" class="hidden">Админ</a>
+        <span id="auth-area"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Каталог товаров</h1>
+
+    <section class="card" aria-label="Фильтры каталога">
+      <div class="filters">
+        <div class="form-group">
+          <label for="f-search">Поиск по названию</label>
+          <input id="f-search" type="search" placeholder="например, ноутбук">
+        </div>
+        <div class="form-group">
+          <label for="f-category">Категория</label>
+          <select id="f-category">
+            <option value="">Все категории</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-min">Цена от, ₸</label>
+          <input id="f-min" type="number" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label for="f-max">Цена до, ₸</label>
+          <input id="f-max" type="number" min="0" placeholder="500000">
+        </div>
+        <div class="form-group">
+          <label for="f-sort">Сортировка</label>
+          <select id="f-sort">
+            <option value="newest">Сначала новые</option>
+            <option value="price_asc">Цена: по возрастанию</option>
+            <option value="price_desc">Цена: по убыванию</option>
+            <option value="name">По названию</option>
+          </select>
+        </div>
+        <div class="form-group filters-actions">
+          <button class="btn" id="apply-btn" type="button">Применить</button>
+          <button class="btn secondary" id="reset-btn" type="button">Сбросить</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="message error hidden" id="error-box" role="alert"></div>
+    <div class="products-grid" id="products-grid"></div>
+    <div class="empty-state hidden" id="empty-box">Ничего не найдено — измените фильтры</div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <footer class="site-footer">Учебный проект ПМ4 · REST API + клиент · Express + Prisma ORM 7</footer>
+
+  <script type="module" src="js/catalog.js"></script>
+</body>
+</html>
