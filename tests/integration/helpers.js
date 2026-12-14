@@ -1,5 +1,5 @@
 /**
- * Общие помощники интеграционных тестов: приложение для Supertest,
+ * общие помощники интеграционных тестов: приложение для supertest,
  * очистка базы и фабрики пользователей/категорий/товаров.
  */
 import request from "supertest";
@@ -51,7 +51,7 @@ export async function createProduct(categoryId, overrides = {}) {
   });
 }
 
-/** Минимальный валидный PNG 1×1 пиксель */
+/** минимальный валидный png 1×1 пиксель */
 export const PNG_1X1 = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
   "base64"

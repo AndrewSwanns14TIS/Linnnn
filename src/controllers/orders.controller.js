@@ -6,7 +6,7 @@ function parseId(raw) {
   return Number.isInteger(id) && id >= 1 ? id : null;
 }
 
-/** Оформление заказа: адрес и телефон обязательны */
+/** оформление заказа: адрес и телефон обязательны */
 export async function create(req, res) {
   const address = requireString(req.body?.address, "адрес доставки", { max: 300 });
   const phone = requirePhone(req.body?.phone);
@@ -27,7 +27,7 @@ export async function getById(req, res) {
   res.status(200).json(order);
 }
 
-/** Администратор меняет статус заказа */
+/** администратор меняет статус заказа */
 export async function updateStatus(req, res) {
   const id = parseId(req.params.id);
   if (!id) return res.status(404).json({ message: "Заказ не найден" });
@@ -35,7 +35,7 @@ export async function updateStatus(req, res) {
   res.status(200).json(await ordersService.updateOrderStatus(id, status));
 }
 
-/** Администратор смотрит все заказы магазина */
+/** администратор смотрит все заказы магазина */
 export async function listAll(_req, res) {
   res.status(200).json(await ordersService.listAllOrders());
 }

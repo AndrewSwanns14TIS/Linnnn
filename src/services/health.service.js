@@ -1,8 +1,8 @@
 import { prisma } from "../lib/prisma.js";
 
 /**
- * Проверка состояния API и соединения с базой.
- * Используется мониторингом Render, systemd и smoke-тестами после обновления.
+ * проверка состояния api и соединения с базой.
+ * используется мониторингом render, systemd и smoke-тестами.
  */
 export async function checkHealth() {
   const startedAt = Date.now();

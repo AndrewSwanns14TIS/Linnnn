@@ -1,4 +1,4 @@
-/** Интеграционные тесты корзины и оформления заказа */
+/** интеграционные тесты корзины и оформления заказа */
 import { jest } from "@jest/globals";
 import request from "supertest";
 import { app, resetDatabase, createUser, auth, createCategory, createProduct } from "./helpers.js";

@@ -1,6 +1,6 @@
 import { ApiError } from "./ApiError.js";
 
-/** Простые декларативные проверки входных данных для контроллеров (без внешних зависимостей). */
+/** простые декларативные проверки входных данных контроллеров (без внешних зависимостей). */
 export function assert(condition, message) {
   if (!condition) {
     throw new ApiError(400, message);

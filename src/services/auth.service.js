@@ -3,7 +3,7 @@ import { ApiError } from "../utils/ApiError.js";
 import { signToken } from "../utils/jwt.js";
 import { hashPassword, verifyPassword } from "../utils/passwords.js";
 
-/** Ответ API никогда не содержит пароль и его хеш */
+/** ответ api никогда не содержит пароль и его хеш */
 function toPublicUser(user) {
   return {
     id: user.id,
@@ -29,7 +29,7 @@ export async function register({ email, password, name }) {
 
 export async function login({ email, password }) {
   const user = await prisma.user.findUnique({ where: { email: email.toLowerCase() } });
-  // Единое сообщение, чтобы не раскрывать, существует ли email в базе
+  // единое сообщение, чтобы не раскрывать наличие email в базе
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
     throw new ApiError(401, "Неверный email или пароль");
   }

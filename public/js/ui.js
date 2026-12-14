@@ -1,5 +1,5 @@
 /**
- * Общее поведение для всех страниц: состояние пользователя в шапке,
+ * общее поведение страниц: состояние пользователя в шапке,
  * активная ссылка навигации, счётчик корзины, выход из сеанса.
  */
 import { apiFetch, getUser, clearSession } from "./api.js";
@@ -18,7 +18,7 @@ function renderHeader() {
       <button class="btn secondary small" id="logout-btn" type="button">Выйти</button>
     `;
     document.getElementById("logout-btn").addEventListener("click", () => {
-      // Выход: сеанс завершается, токен удаляется на клиенте
+      // выход: сеанс завершается, токен удаляется на клиенте
       clearSession();
       location.href = "index.html";
     });

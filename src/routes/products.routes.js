@@ -6,16 +6,16 @@ import * as uploadController from "../controllers/upload.controller.js";
 
 const router = Router();
 
-// Каталог доступен всем; параметр includeInactive=true учитывается только для администратора
+// каталог доступен всем; скрытые товары видит только администратор
 router.get("/", authenticateOptional, productsController.list);
 router.get("/:id", productsController.getById);
 
-// Управление товарами — только администратор
+// управление товарами — только администратор
 router.post("/", authenticate, requireAdmin, productsController.create);
 router.put("/:id", authenticate, requireAdmin, productsController.update);
 router.delete("/:id", authenticate, requireAdmin, productsController.remove);
 
-// Загрузка и удаление изображения товара — только администратор
+// загрузка и удаление изображения товара — только администратор
 router.post(
   "/:id/image",
   authenticate,

@@ -1,4 +1,4 @@
-/** Модульные тесты сервиса аутентификации (мок Prisma, реальный bcrypt и jwt) */
+/** модульные тесты сервиса аутентификации (мок prisma, реальные bcrypt и jwt) */
 import { jest } from "@jest/globals";
 import bcrypt from "bcryptjs";
 import { prismaMock } from "../helpers/prisma-mock.js";

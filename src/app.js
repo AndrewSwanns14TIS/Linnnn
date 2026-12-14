@@ -8,19 +8,16 @@ import { notFoundHandler, errorHandler } from "./middleware/errors.js";
 import { uploadsDir } from "./middleware/upload.js";
 import apiRoutes from "./routes/index.js";
 
-/**
- * Фабрика приложения: собрано отдельно от запуска сервера,
- * чтобы Supertest мог поднимать приложение без реального порта.
- */
+/** фабрика приложения: отдельно от запуска сервера, чтобы supertest работал без реального порта. */
 export function createApp() {
   const app = express();
 
-  app.set("trust proxy", 1); // за обратным прокси Nginx/Render
+  app.set("trust proxy", 1); // за обратным прокси nginx/render
 
-  // Безопасные HTTP-заголовки; картинки отдаются с чужих доменов, поэтому CORP cross-origin
+  // безопасные http-заголовки; картинки приходят с чужих доменов, поэтому corp cross-origin
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
-  // CORS: список разрешённых источников из переменной окружения
+  // cors: разрешённые источники из переменной окружения
   app.use(
     cors({
       origin: env.CORS_ORIGINS.includes("*") ? true : env.CORS_ORIGINS,
@@ -30,9 +27,9 @@ export function createApp() {
 
   app.use(express.json({ limit: "1mb" }));
 
-  // Клиентское приложение (HTML/CSS/JS)
+  // клиентское приложение (html/css/js)
   app.use(express.static(path.resolve(process.cwd(), "public")));
-  // Загруженные изображения товаров
+  // загруженные изображения товаров
   app.use("/uploads", express.static(uploadsDir));
 
   app.use("/api", apiLimiter, apiRoutes);

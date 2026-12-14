@@ -40,7 +40,7 @@ export async function list(req, res) {
     sort: sort ?? "newest",
     page: page ? requireInt(page, "page", { min: 1, max: 10_000 }) : 1,
     limit: limit ? requireInt(limit, "limit", { min: 1, max: 50 }) : 12,
-    // Полный список (включая скрытые товары) видит только администратор
+    // полный список (включая скрытые товары) видит только администратор
     includeInactive:
       includeInactive === "true" && req.user?.role === "ADMIN",
   });

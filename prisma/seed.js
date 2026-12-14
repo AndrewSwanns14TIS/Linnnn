@@ -4,16 +4,16 @@ import { existsSync } from "node:fs";
 // .env перебивает системные переменные windows
 dotenv.config({ override: true });
 
-// Prisma Client не хранится в git — он создается командой `npm run generate`.
-// Генератор 7.10 создает client.ts; проверяем и client.js на случай будущих версий.
+// prisma client не хранится в git — создаётся командой `npm run generate`.
+// генератор 7.10 создаёт client.ts; проверяем и client.js на случай будущих версий.
 const clientDir = new URL("../src/generated/prisma/", import.meta.url);
 if (!existsSync(new URL("client.ts", clientDir)) && !existsSync(new URL("client.js", clientDir))) {
   console.error("Prisma Client не сгенерирован. Сначала выполните: npm run generate");
   process.exit(1);
 }
 
-// Заливка данных требует подключение к базе: проверяем переменную заранее
-// и показываем понятную инструкцию вместо ошибки подключения.
+// заливка данных требует подключения к базе: проверяем переменную заранее
+// и показываем инструкцию вместо ошибки подключения.
 if (!process.env.DATABASE_URL) {
   console.error(
     "Переменная окружения DATABASE_URL не задана. Скопируйте .env.example в .env " +
@@ -59,7 +59,7 @@ const PRODUCTS = [
 async function main() {
   console.log("Заполнение базы данными (seed)...");
 
-  // Администратор по умолчанию: admin@shop.kz / admin123 (см. README)
+  // администратор по умолчанию: admin@shop.kz / admin123 (см. readme)
   const adminPassword = await bcrypt.hash("admin123", 10);
   const admin = await prisma.user.upsert({
     where: { email: "admin@shop.kz" },

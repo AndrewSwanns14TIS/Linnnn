@@ -1,4 +1,4 @@
-/** Интеграционные тесты загрузки изображений товаров (безопасность и права доступа) */
+/** интеграционные тесты загрузки изображений товаров (безопасность и права доступа) */
 import { jest } from "@jest/globals";
 import request from "supertest";
 import { unlink } from "node:fs/promises";
@@ -11,7 +11,7 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-/** Удалить файл изображения, созданный тестом */
+/** удалить файл изображения, созданный тестом */
 async function cleanupFile(imageUrl) {
   if (!imageUrl) return;
   const filename = imageUrl.replace("/uploads/", "");

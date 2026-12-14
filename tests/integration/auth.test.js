@@ -1,4 +1,4 @@
-/** Интеграционные тесты: health, аутентификация и категории */
+/** интеграционные тесты: health, аутентификация и категории */
 import { jest } from "@jest/globals";
 import request from "supertest";
 import { app, resetDatabase, createUser, auth, createCategory } from "./helpers.js";

@@ -8,7 +8,7 @@ function extractToken(req) {
   return header.slice("Bearer ".length).trim();
 }
 
-/** Обязательная аутентификация: без валидного токена — 401 */
+/** обязательная аутентификация: без валидного токена — 401 */
 export async function authenticate(req, _res, next) {
   const token = extractToken(req);
   if (!token) {
@@ -28,7 +28,7 @@ export async function authenticate(req, _res, next) {
   next();
 }
 
-/** Необязательная аутентификация: токен проверяется, но его отсутствие не ошибка */
+/** необязательная аутентификация: токен проверяется, его отсутствие не ошибка */
 export async function authenticateOptional(req, _res, next) {
   const token = extractToken(req);
   if (!token) return next();
@@ -41,7 +41,7 @@ export async function authenticateOptional(req, _res, next) {
   next();
 }
 
-/** Проверка роли: доступ только для администраторов — иначе 403 */
+/** проверка роли: доступ только администраторам — иначе 403 */
 export function requireAdmin(req, _res, next) {
   if (req.user?.role !== "ADMIN") {
     throw new ApiError(403, "Доступ только для администратора");

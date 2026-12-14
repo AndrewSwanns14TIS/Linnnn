@@ -1,13 +1,13 @@
 /**
- * Обёртка над fetch для работы с API.
- * Добавляет JWT из localStorage и обрабатывает 401: очищает сеанс
- * и перенаправляет на страницу входа (требование ТЗ).
+ * обёртка над fetch для работы с api.
+ * добавляет jwt из localstorage и обрабатывает 401: очищает сеанс
+ * и перенаправляет на страницу входа (требование тз).
  */
 
 const TOKEN_KEY = "shop_token";
 const USER_KEY = "shop_user";
 
-/** Маршруты, где 401 — ожидаемый ответ (страница входа сама покажет ошибку) */
+/** маршруты, где 401 — ожидаемый ответ (страница входа покажет ошибку) */
 const SKIP_REDIRECT = ["/api/auth/login", "/api/auth/register"];
 
 export function getToken() {
@@ -45,10 +45,7 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * Вызов API: apiFetch('/products?page=2') или apiFetch('/cart/items', { method: 'POST', body: {...} })
- * formData используется для загрузки файлов (multipart).
- */
+/** вызов api: путь и параметры запроса; formdata — для загрузки файлов (multipart). */
 export async function apiFetch(path, { method = "GET", body, formData } = {}) {
   const headers = {};
   const token = getToken();
@@ -81,7 +78,7 @@ export async function apiFetch(path, { method = "GET", body, formData } = {}) {
   return data;
 }
 
-/** Формат цены: 189990 -> «189 990 ₸» */
+/** формат цены: 189990 -> «189 990 ₸» */
 export function formatPrice(value) {
   return `${Number(value).toLocaleString("ru-RU")} ₸`;
 }

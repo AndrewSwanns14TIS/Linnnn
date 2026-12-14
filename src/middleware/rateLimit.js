@@ -5,7 +5,7 @@ const windowMs = env.RATE_LIMIT_WINDOW_MINUTES * 60 * 1000;
 
 const skipInTest = () => env.isTest;
 
-/** Общий лимитер API: защита от перебора и DoS */
+/** общий лимитер api: защита от перебора и dos */
 export const apiLimiter = rateLimit({
   windowMs,
   limit: env.RATE_LIMIT_MAX,
@@ -15,7 +15,7 @@ export const apiLimiter = rateLimit({
   message: { message: "Слишком много запросов, попробуйте позже" },
 });
 
-/** Строгий лимитер для входа и регистрации: защита от подбора паролей */
+/** строгий лимитер входа и регистрации: защита от подбора паролей */
 export const authLimiter = rateLimit({
   windowMs,
   limit: env.AUTH_RATE_LIMIT_MAX,

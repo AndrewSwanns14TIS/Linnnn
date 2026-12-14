@@ -1,4 +1,4 @@
-/** Интеграционные тесты маршрутов товаров: фильтры, CRUD, права доступа */
+/** интеграционные тесты маршрутов товаров: фильтры, crud, права доступа */
 import { jest } from "@jest/globals";
 import request from "supertest";
 import { app, resetDatabase, createUser, auth, createCategory, createProduct } from "./helpers.js";

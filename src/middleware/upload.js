@@ -5,14 +5,14 @@ import { env } from "../config/env.js";
 import { ALLOWED_IMAGE_TYPES, buildSafeImageName } from "../utils/filenames.js";
 import { ApiError } from "../utils/ApiError.js";
 
-/** Абсолютный путь к папке загрузок (создаётся при старте) */
+/** абсолютный путь к папке загрузок (создаётся при старте) */
 export const uploadsDir = path.resolve(process.cwd(), env.UPLOAD_DIR);
 
 mkdirSync(uploadsDir, { recursive: true });
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadsDir),
-  // Имя файла всегда генерируется сервером — оригинальное имя не используется
+  // имя файла всегда генерирует сервер — оригинальное имя не используется
   filename: (_req, file, cb) => {
     try {
       cb(null, buildSafeImageName(file.mimetype));
@@ -28,7 +28,7 @@ const fileFilter = (_req, file, cb) => {
   if (!extByMime) {
     return cb(new ApiError(400, "Допустимы только изображения JPEG, PNG или WebP"));
   }
-  // Расширение должно соответствовать содержимому (защита от переименованного файла)
+  // расширение должно соответствовать содержимому (защита от переименованного файла)
   if (![".jpeg", ".jpg", ".png", ".webp"].includes(ext) ||
       (ext === ".jpeg" ? ".jpg" : ext) !== extByMime) {
     return cb(new ApiError(400, "Расширение файла не соответствует его типу"));
@@ -36,7 +36,7 @@ const fileFilter = (_req, file, cb) => {
   cb(null, true);
 };
 
-/** Приём изображения товара: только картинки, ограничение размера, безопасное имя */
+/** приём изображения товара: только картинки, ограничение размера, безопасное имя */
 export const productImageUpload = multer({
   storage,
   fileFilter,

@@ -1,6 +1,6 @@
-// Prisma ORM 7: новый генератор "prisma-client" (ESM-first, без Rust-движка).
-// Клиент генерируется в src/generated/prisma (папка игнорируется git, генерируется командой `npm run generate`).
-// Сгенерированный код — TypeScript, поэтому проект запускается через tsx (см. скрипты "dev"/"start").
+// prisma orm 7: новый генератор "prisma-client" (esm-first, без rust-движка).
+// клиент генерируется в src/generated/prisma (папка в git игнорируется, создаётся командой `npm run generate`).
+// сгенерированный код — typescript, поэтому проект запускается через tsx (скрипты "dev"/"start").
 generator client {
   provider               = "prisma-client"
   output                 = "../src/generated/prisma"
@@ -14,13 +14,13 @@ datasource db {
   provider = "postgresql"
 }
 
-// Роли пользователей магазина
+// роли пользователей магазина
 enum Role {
   CUSTOMER // покупатель
   ADMIN    // администратор (управление товарами и заказами)
 }
 
-// Статусы заказа
+// статусы заказа
 enum OrderStatus {
   NEW       // новый, ожидает оплаты/обработки
   PAID      // оплачен

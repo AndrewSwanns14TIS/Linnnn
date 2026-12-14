@@ -1,10 +1,10 @@
-/** Страница входа: сохраняет токен в localStorage и возвращает на исходную страницу */
+/** страница входа: сохраняет токен в localstorage и возвращает на исходную страницу */
 import { apiFetch, saveSession } from "./api.js";
 
 const form = document.getElementById("login-form");
 const errorBox = document.getElementById("error-box");
 
-// Уже вошедший пользователь — на каталог
+// уже вошедший пользователь — на каталог
 if (localStorage.getItem("shop_token")) {
   location.href = "index.html";
 }

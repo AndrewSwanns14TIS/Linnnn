@@ -1,4 +1,4 @@
-/* Общие стили клиентского приложения интернет-магазина (mobile-first) */
+/* общие стили клиентского приложения интернет-магазина (mobile-first) */
 :root {
   --primary: #2563eb;
   --primary-dark: #1d4ed8;
@@ -30,7 +30,7 @@ body {
   width: 100%;
 }
 
-/* Шапка и навигация */
+/* шапка и навигация */
 .site-header {
   background: var(--card);
   border-bottom: 1px solid var(--border);
@@ -84,7 +84,7 @@ body {
 }
 .nav .user-name { color: var(--muted); font-size: 0.9rem; padding: 7px 4px; }
 
-/* Карточки, формы, кнопки */
+/* карточки, формы, кнопки */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -134,7 +134,7 @@ h2 { font-size: 1.15rem; margin: 18px 0 10px; }
 .message.success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
 .hidden { display: none !important; }
 
-/* Фильтры каталога */
+/* фильтры каталога */
 .filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -151,7 +151,7 @@ h2 { font-size: 1.15rem; margin: 18px 0 10px; }
 }
 .filters-actions { display: flex; gap: 8px; align-items: end; }
 
-/* Сетка товаров */
+/* сетка товаров */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -192,14 +192,14 @@ h2 { font-size: 1.15rem; margin: 18px 0 10px; }
 .product-card .stock { font-size: 0.8rem; color: var(--muted); }
 .product-card .actions { padding: 0 12px 12px; }
 
-/* Карточка товара (детальная) */
+/* карточка товара (детальная) */
 .product-detail { display: grid; grid-template-columns: 1fr; gap: 18px; }
 @media (min-width: 720px) {
   .product-detail { grid-template-columns: 1fr 1.2fr; }
 }
 .product-detail img, .product-detail .image-placeholder { border-radius: var(--radius); }
 
-/* Корзина и заказы */
+/* корзина и заказы */
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
 th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -217,11 +217,11 @@ td input[type="number"] { width: 70px; padding: 6px; border: 1px solid var(--bor
 .status-DELIVERED { background: #dcfce7; color: #15803d; }
 .status-CANCELLED { background: #fee2e2; color: #b91c1c; }
 
-/* Пагинация */
+/* пагинация */
 .pagination { display: flex; gap: 6px; margin-top: 18px; flex-wrap: wrap; }
 .pagination button { min-width: 38px; }
 
-/* Административная страница */
+/* административная страница */
 .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .dialog-form { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px; }
 

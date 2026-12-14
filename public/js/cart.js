@@ -1,4 +1,4 @@
-/** Корзина и оформление заказа */
+/** корзина и оформление заказа */
 import { apiFetch, formatPrice, getUser } from "./api.js";
 import { escapeHtml } from "./ui.js";
 

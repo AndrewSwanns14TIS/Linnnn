@@ -2,7 +2,7 @@ import * as uploadService from "../services/upload.service.js";
 import { optionalString } from "../utils/validators.js";
 import { ApiError } from "../utils/ApiError.js";
 
-/** Загрузка изображения товара (multer уже сохранил файл с безопасным именем) */
+/** загрузка изображения товара (multer уже сохранил файл с безопасным именем) */
 export async function uploadImage(req, res) {
   if (!req.file) {
     throw new ApiError(400, "Файл не передан: отправьте изображение в поле image");

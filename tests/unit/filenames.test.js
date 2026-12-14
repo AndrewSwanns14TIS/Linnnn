@@ -1,4 +1,4 @@
-/** Модульные тесты безопасного именования загружаемых изображений */
+/** модульные тесты безопасного именования загружаемых изображений */
 import { buildSafeImageName, ALLOWED_IMAGE_TYPES } from "../../src/utils/filenames.js";
 
 describe("buildSafeImageName", () => {
@@ -13,7 +13,7 @@ describe("buildSafeImageName", () => {
   });
 
   test("оригинальное имя файла не используется вовсе", () => {
-    // путь передаётся только через MIME-тип; имя из пользовательского ввода не попадает на диск
+    // путь передаётся только через mime-тип; имя из пользовательского ввода не попадает на диск
     const name = buildSafeImageName("image/png");
     expect(name.startsWith("exec(")).toBe(false);
     expect(name).not.toContain("..");

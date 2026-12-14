@@ -4,14 +4,14 @@ import { prisma } from "../lib/prisma.js";
 import { ApiError } from "../utils/ApiError.js";
 import { uploadsDir } from "../middleware/upload.js";
 
-/** Имя файла всегда генерирует сервер: hex-строка + проверенное расширение */
+/** имя файла всегда генерирует сервер: hex + проверенное расширение */
 const SERVER_GENERATED_NAME = /^[a-f0-9]{32}\.(jpg|png|webp)$/;
 
 function resolveUploadedFile(filename) {
   if (!SERVER_GENERATED_NAME.test(filename)) {
     throw new ApiError(400, "Недопустимое имя файла");
   }
-  // path.resolve внутри uploadsDir исключает выход за пределы папки загрузок
+  // путь всегда остаётся внутри папки загрузок
   return path.resolve(uploadsDir, filename);
 }
 
@@ -26,7 +26,7 @@ async function removeFileIfInsideUploads(imageUrl) {
   }
 }
 
-/** Привязать загруженный файл к товару и удалить прежнее изображение с диска */
+/** привязать файл к товару и удалить прежнее изображение */
 export async function applyProductImage(productId, filename) {
   const product = await prisma.product.findUnique({ where: { id: productId } });
   if (!product) {

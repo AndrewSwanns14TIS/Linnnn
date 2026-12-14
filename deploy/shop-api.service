@@ -1,5 +1,5 @@
-# systemd-юнит для сервиса Internet Shop API на Ubuntu Server.
-# Установка (см. README, раздел «Развертывание на Ubuntu Server»):
+# systemd-юнит для сервиса internet shop api на ubuntu server.
+# установка (см. readme, раздел «развертывание на ubuntu server»):
 #   sudo cp deploy/shop-api.service /etc/systemd/system/
 #   sudo systemctl daemon-reload
 #   sudo systemctl enable --now shop-api
@@ -14,15 +14,15 @@ Type=simple
 User=shop
 Group=shop
 WorkingDirectory=/opt/shop-api
-# Секреты и строка подключения — только в .env с правами 600
+# секреты и строка подключения — только в .env с правами 600
 EnvironmentFile=/opt/shop-api/.env
 Environment=NODE_ENV=production
-# tsx необходим в production: Prisma ORM 7 генерирует TypeScript-клиент
+# tsx необходим в production: prisma orm 7 генерирует typescript-клиент
 ExecStart=/opt/shop-api/node_modules/.bin/tsx src/server.js
 Restart=on-failure
 RestartSec=5
 
-# Жесткие права: приложение слушает непривилегированный порт 3000 за Nginx
+# жесткие права: приложение слушает непривилегированный порт 3000 за nginx
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full

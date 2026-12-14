@@ -1,4 +1,4 @@
-/** Страница регистрации: создаёт аккаунт и сразу выполняет вход */
+/** страница регистрации: создаёт аккаунт и сразу выполняет вход */
 import { apiFetch, saveSession } from "./api.js";
 
 const form = document.getElementById("register-form");

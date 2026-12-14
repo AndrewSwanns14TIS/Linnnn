@@ -1,4 +1,4 @@
-/** Административная страница: CRUD товаров, загрузка изображений, категории */
+/** административная страница: crud товаров, загрузка изображений, категории */
 import { apiFetch, formatPrice, getUser } from "./api.js";
 import { escapeHtml } from "./ui.js";
 
@@ -127,7 +127,7 @@ document.getElementById("product-form").addEventListener("submit", async (event)
     } else {
       product = await apiFetch("/products", { method: "POST", body: data });
     }
-    // Изображение загружается отдельным multipart-запросом после сохранения товара
+    // изображение загружается отдельным multipart-запросом после сохранения товара
     const file = document.getElementById("p-image").files[0];
     if (file) {
       const formData = new FormData();

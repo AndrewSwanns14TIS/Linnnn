@@ -1,18 +1,18 @@
 import { Prisma } from "../generated/prisma/client.js";
 import { ApiError } from "../utils/ApiError.js";
 
-/** 404 для несуществующих маршрутов (ставится после всех роутеров) */
+/** 404 для несуществующих маршрутов (после всех роутеров) */
 export function notFoundHandler(req, res) {
   res.status(404).json({ message: `Маршрут ${req.method} ${req.path} не найден` });
 }
 
-/** Централизованный обработчик ошибок: единственное место, где ошибки становятся HTTP-ответами */
+/** централизованный обработчик ошибок: единственное место, где ошибки становятся http-ответами */
 export function errorHandler(err, req, res, _next) {
   if (err instanceof ApiError) {
     return res.status(err.status).json({ message: err.message });
   }
 
-  // Ошибки загрузки файлов (multer)
+  // ошибки загрузки файлов (multer)
   if (err?.name === "MulterError") {
     const message =
       err.code === "LIMIT_FILE_SIZE"
@@ -21,7 +21,7 @@ export function errorHandler(err, req, res, _next) {
     return res.status(400).json({ message });
   }
 
-  // Известные ошибки Prisma: нарушение уникальности и «запись не найдена»
+  // известные ошибки prisma: нарушение уникальности и «запись не найдена»
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === "P2002") {
       return res.status(409).json({ message: "Запись с такими данными уже существует" });
@@ -31,7 +31,7 @@ export function errorHandler(err, req, res, _next) {
     }
   }
 
-  // Некорректный JSON в теле запроса
+  // некорректный json в теле запроса
   if (err?.type === "entity.parse.failed") {
     return res.status(400).json({ message: "Некорректный JSON в теле запроса" });
   }

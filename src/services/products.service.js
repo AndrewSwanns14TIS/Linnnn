@@ -25,7 +25,7 @@ export const PRODUCT_SORTS = {
   price_desc: { price: "desc" },
 };
 
-/** Каталог с фильтрами: поиск по названию, категория, диапазон цен, сортировка, пагинация */
+/** каталог с фильтрами: поиск, категория, цены, сортировка, пагинация */
 export async function listProducts({
   search,
   categoryId,
@@ -123,7 +123,7 @@ export async function deleteProduct(id) {
   return { id, message: "Товар удалён" };
 }
 
-/** Обновление изображения товара; старый файл удаляется из uploads */
+/** обновление изображения товара; старый файл удаляется из uploads */
 export async function setProductImage(id, imageUrl) {
   const product = await prisma.product.findUnique({ where: { id } });
   if (!product) {

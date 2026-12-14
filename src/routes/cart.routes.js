@@ -4,7 +4,7 @@ import * as cartController from "../controllers/cart.controller.js";
 
 const router = Router();
 
-// Корзина хранится на сервере и привязана к пользователю
+// корзина хранится на сервере и привязана к пользователю
 router.use(authenticate);
 router.get("/", cartController.getCart);
 router.post("/items", cartController.addItem);

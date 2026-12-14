@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Smoke-тесты API после развертывания/обновления.
-# Использование: ./deploy/smoke.sh https://shop-api.example.com
-# Выход: 0, если все проверки пройдены; 1 — если хотя бы одна упала.
+# smoke-тесты api после развертывания/обновления.
+# использование: ./deploy/smoke.sh https://shop-api.example.com
+# выход: 0, если все проверки пройдены; 1 — если хотя бы одна упала.
 set -euo pipefail
 
 BASE="${1:-http://localhost:3000}"
@@ -20,52 +20,52 @@ check() { # имя, ожидаемый_код, фактический_код
 
 echo "Smoke-тесты API: $BASE"
 
-# 1. Состояние сервиса и базы
+# 1. состояние сервиса и базы
 HEALTH_CODE=$(curl -s -o /tmp/health.json -w "%{http_code}" "$BASE/api/health")
 check "GET /api/health" 200 "$HEALTH_CODE"
 grep -q '"db":true' /tmp/health.json \
   && echo "  ✓ база данных отвечает" \
   || { echo "  ✗ база данных недоступна"; FAILED=1; }
 
-# 2. Каталог публично доступен
+# 2. каталог публично доступен
 CODE=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/api/products?limit=5")
 check "GET /api/products" 200 "$CODE"
 
-# 3. Категории
+# 3. категории
 CODE=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/api/categories")
 check "GET /api/categories" 200 "$CODE"
 
-# 4. Регистрация нового пользователя
+# 4. регистрация нового пользователя
 CODE=$(curl -s -o /tmp/reg.json -w "%{http_code}" -X POST "$BASE/api/auth/register" \
   -H "Content-Type: application/json" \
   -d "{\"name\":\"Smoke\",\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\"}")
 check "POST /api/auth/register" 201 "$CODE"
 TOKEN=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('/tmp/reg.json')).token||'')}catch{console.log('')}" 2>/dev/null || echo "")
 
-# 5. Повторная регистрация — 409
+# 5. повторная регистрация — 409
 CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$BASE/api/auth/register" \
   -H "Content-Type: application/json" \
   -d "{\"name\":\"Smoke2\",\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\"}")
 check "повторная регистрация (ожидаем 409)" 409 "$CODE"
 
-# 6. Неверный пароль — 401
+# 6. неверный пароль — 401
 CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$BASE/api/auth/login" \
   -H "Content-Type: application/json" \
   -d "{\"email\":\"$EMAIL\",\"password\":\"wrong\"}")
 check "неверный пароль (ожидаем 401)" 401 "$CODE"
 
-# 7. Защищенный маршрут с токеном
+# 7. защищенный маршрут с токеном
 CODE=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/api/auth/me" \
   -H "Authorization: Bearer $TOKEN")
 check "GET /api/auth/me с токеном" 200 "$CODE"
 
-# 8. Админ-маршрут без прав — 403
+# 8. админ-маршрут без прав — 403
 CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$BASE/api/products" \
   -H "Content-Type: application/json" -H "Authorization: Bearer $TOKEN" \
   -d '{"name":"smoke","price":1}')
 check "создание товара без прав админа (ожидаем 403)" 403 "$CODE"
 
-# 9. Клиентская страница доступна
+# 9. клиентская страница доступна
 CODE=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/")
 check "клиентское приложение GET /" 200 "$CODE"
 

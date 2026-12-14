@@ -3,10 +3,7 @@ import dotenv from "dotenv";
 // .env перебивает системные переменные windows; в тестах — нет
 dotenv.config({ override: process.env.NODE_ENV !== "test" });
 
-/**
- * Централизованный доступ к переменным окружения.
- * Секреты (JWT_SECRET, DATABASE_URL) читаются только из окружения и никогда не хранятся в коде.
- */
+/** доступ к переменным окружения; секреты никогда не хранятся в коде. */
 
 // переменная обязательна; без неё — понятная ошибка
 function required(name) {
@@ -26,7 +23,7 @@ function num(name, fallback) {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-// строка подключения к postgres; плейсхолдер HOST из шаблона — понятная ошибка
+// строка подключения к postgres; плейсхолдер host из шаблона — понятная ошибка
 function databaseUrl() {
   const url = required("DATABASE_URL");
   if (!/^postgres(ql)?:\/\//.test(url)) {
@@ -67,7 +64,7 @@ export const env = {
 
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? "7d",
 
-  /** Разрешённые источники CORS: список через запятую либо * для всех */
+  /** разрешённые источники cors: список через запятую либо * для всех */
   CORS_ORIGINS: process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim())
     : ["*"],

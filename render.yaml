@@ -1,5 +1,5 @@
-# Render Blueprints: инфраструктура проекта (веб-сервис + PostgreSQL).
-# Развертывание: в GitHub-репозитории → New → Blueprint → Render создаст ресурсы из этого файла.
+# render blueprints: инфраструктура проекта (веб-сервис + postgresql).
+# развертывание: в github-репозитории → new → blueprint → render создаст ресурсы из этого файла.
 services:
   - type: web
     name: internet-shop-api
@@ -18,7 +18,6 @@ services:
         generateValue: true
       - key: NODE_ENV
         value: production
-      # Курсовая работа сдает адрес этого же приложения — клиент лежит в public/
       - key: CORS_ORIGIN
         value: "*" # при необходимости замените на адрес своего клиентского домена
 

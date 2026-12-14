@@ -1,4 +1,4 @@
-/** Карточка товара: подробное описание и добавление в корзину */
+/** карточка товара: подробное описание и добавление в корзину */
 import { apiFetch, formatPrice, getToken } from "./api.js";
 import { escapeHtml } from "./ui.js";
 

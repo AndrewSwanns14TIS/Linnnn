@@ -1,4 +1,4 @@
-/** Модульные тесты сервиса товаров */
+/** модульные тесты сервиса товаров */
 import { jest } from "@jest/globals";
 import { prismaMock } from "../helpers/prisma-mock.js";
 
